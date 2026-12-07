@@ -24,7 +24,7 @@
     h1 { font-size: 1.2rem; font-weight: 800; color: #fff; }
     .subtitle { font-size: 0.78rem; color: var(--muted); }
     .badge {
-      background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(239, 68, 68, 0.18); color: #ff6b81; border: 1px solid rgba(239, 68, 68, 0.45);
       padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
     .container { max-width: 820px; margin: 0 auto; padding: 14px 16px; }
@@ -50,7 +50,7 @@
     .exercise-card.done { border-color: var(--success); background: rgba(16, 185, 129, 0.06); }
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .ex-title { font-size: 1rem; font-weight: 700; color: #fff; }
-    .ex-muscles { font-size: 0.76rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
+    .ex-muscles { font-size: 0.76rem; color: #ff6b81; font-weight: 700; margin-top: 2px; }
     .ex-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; font-size: 0.78rem; color: var(--muted); }
     .pill { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
     .ex-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
@@ -60,23 +60,23 @@
     .sets-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .set-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; font-size: 0.82rem; cursor: pointer; }
     .set-btn.completed { background: var(--success); border-color: #34d399; color: #042f2e; }
-    .guide-btn { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .guide-btn { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.55); color: #fda4af; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #11192e; border-top: 1px solid var(--border); padding: 10px 16px; z-index: 40; }
     .timer-inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .timer-display { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--warning); }
     .timer-btns { display: flex; gap: 6px; }
     .t-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 60; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 60; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; padding: 16px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; cursor: pointer; }
     canvas#demoCanvas {
-      width: 100%; height: 270px; background: radial-gradient(circle at top, #172546 0%, #090e1a 75%);
+      width: 100%; height: 290px; background: radial-gradient(circle at 50% 25%, #1d2f58 0%, #0b1224 68%, #070b14 100%);
       border: 1px solid var(--border); border-radius: 14px; display: block;
     }
     .canvas-controls { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 12px; gap: 8px; flex-wrap: wrap; }
-    .phase-tag { font-size: 0.78rem; font-weight: 700; color: #ff5c77; }
+    .phase-tag { font-size: 0.8rem; font-weight: 800; color: #ff4d6d; }
     .guide-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; }
     .guide-block h4 { color: var(--primary); margin-bottom: 5px; font-size: 0.88rem; }
     .guide-block ol { padding-left: 18px; }
@@ -89,7 +89,7 @@
         <h1>Mancuernas Full Body</h1>
         <div class="subtitle">App Nativa • Rutina en Casa Lun a Vie</div>
       </div>
-      <span class="badge">Anime + Músculo Rojo</span>
+      <span class="badge">Anime • Rojo = Músculo</span>
     </div>
   </header>
   <main class="container">
@@ -119,10 +119,10 @@
   <div class="modal-backdrop" id="guideModal">
     <div class="modal-card">
       <div class="modal-head">
-        <div><h3 id="modalTitle" style="font-size:1.05rem;">Ejercicio</h3><div id="modalMuscles" style="font-size:0.78rem;color:#ff6b81;font-weight:700;"></div></div>
+        <div><h3 id="modalTitle" style="font-size:1.05rem;">Ejercicio</h3><div id="modalMuscles" style="font-size:0.78rem;color:#ff5c77;font-weight:700;"></div></div>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
-      <canvas id="demoCanvas" width="540" height="270"></canvas>
+      <canvas id="demoCanvas" width="560" height="290"></canvas>
       <div class="canvas-controls">
         <span class="phase-tag" id="phaseTag">Músculo activo en rojo</span>
         <div style="display:flex;gap:6px;">
@@ -138,16 +138,16 @@
   <script>
     const ROUTINE = [
       { id: "lun", name: "Lunes", focus: "Pecho, Hombro, Tríceps y Antebrazo", desc: "Empuje superior + agarre. Descanso 60s.", exercises: [
-        { id: "l1", name: "Press de Pecho en Suelo", muscles: "Pectoral y tríceps (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "press",
+        { id: "l1", name: "Press de Pecho en Suelo", muscles: "Pecho y tríceps (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "press",
           steps: ["Boca arriba, rodillas flexionadas y pies firmes.", "Mancuernas al nivel del pecho con codos a 45°.", "Empuja arriba sin bloquear codos y baja controlado."],
           purpose: "Desarrolla fuerza y masa en pecho y tríceps.", errors: "Abrir codos a 90° o rebotar pesas." },
-        { id: "l2", name: "Press Militar de Pie", muscles: "Hombros (deltoides en rojo)", sets: 3, reps: "10-12", rest: 60, weight: 8, anim: "overhead",
+        { id: "l2", name: "Press Militar de Pie", muscles: "Hombros (en rojo)", sets: 3, reps: "10-12", rest: 60, weight: 8, anim: "overhead",
           steps: ["De pie con abdomen firme y pesas en hombros.", "Empuja verticalmente sobre la cabeza.", "Baja controlado a la barbilla."],
           purpose: "Da amplitud a hombros y estabilidad al core.", errors: "Arquear la zona lumbar." },
-        { id: "l3", name: "Copa de Tríceps", muscles: "Tríceps braquial (en rojo)", sets: 3, reps: "12", rest: 45, weight: 10, anim: "triceps",
+        { id: "l3", name: "Copa de Tríceps", muscles: "Tríceps (en rojo)", sets: 3, reps: "12", rest: 45, weight: 10, anim: "triceps",
           steps: ["Sostén una mancuerna tras la nuca con ambas manos.", "Codos apuntando al frente.", "Extiende antebrazos hacia arriba."],
           purpose: "Trabaja la parte posterior del brazo.", errors: "Separar mucho los codos." },
-        { id: "l4", name: "Curl de Muñeca + Granjero", muscles: "Antebrazos y agarre (en rojo)", sets: 3, reps: "15 + 30s", rest: 45, weight: 8, anim: "forearm",
+        { id: "l4", name: "Curl de Muñeca + Granjero", muscles: "Antebrazos (en rojo)", sets: 3, reps: "15 + 30s", rest: 45, weight: 8, anim: "forearm",
           steps: ["Antebrazos apoyados en muslos, palmas arriba.", "Flexiona muñecas y luego camina 30s sosteniendo pesas."],
           purpose: "Fortalece antebrazos y agarre.", errors: "Despegar antebrazos de las piernas." }
       ]},
@@ -155,13 +155,13 @@
         { id: "m1", name: "Remo Inclinado", muscles: "Espalda y dorsal (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 12, anim: "row",
           steps: ["Torso inclinado a 45° con espalda recta.", "Tira de las pesas hacia la cadera.", "Baja lento estirando la espalda."],
           purpose: "Construye espalda y mejora postura.", errors: "Encorvar la espalda baja." },
-        { id: "m2", name: "Curl de Bíceps Alterno", muscles: "Bíceps braquial (en rojo)", sets: 3, reps: "12 c/u", rest: 45, weight: 8, anim: "curl",
+        { id: "m2", name: "Curl de Bíceps Alterno", muscles: "Bíceps (en rojo)", sets: 3, reps: "12 c/u", rest: 45, weight: 8, anim: "curl",
           steps: ["Codos pegados al torso, palmas al frente.", "Sube alternando y baja controlado."],
           purpose: "Aumenta volumen y fuerza del bíceps.", errors: "Balancear el cuerpo con impulso." },
-        { id: "m3", name: "Curl Martillo + Inverso", muscles: "Antebrazos y bíceps (en rojo)", sets: 3, reps: "12", rest: 45, weight: 8, anim: "forearm",
+        { id: "m3", name: "Curl Martillo + Inverso", muscles: "Antebrazos (en rojo)", sets: 3, reps: "12", rest: 45, weight: 8, anim: "forearm",
           steps: ["6 reps con palmas enfrentadas y 6 con palmas abajo."],
           purpose: "Engrosa antebrazos y muñecas.", errors: "Doblar la muñeca sin control." },
-        { id: "m4", name: "Plancha con Remo Renegado", muscles: "Core y espalda (en rojo)", sets: 3, reps: "10 c/u", rest: 45, weight: 8, anim: "row",
+        { id: "m4", name: "Plancha con Remo Renegado", muscles: "Espalda y core (en rojo)", sets: 3, reps: "10 c/u", rest: 45, weight: 8, anim: "row",
           steps: ["En plancha sobre mancuernas, rema una hacia la cadera sin girar el tronco."],
           purpose: "Fortalece abdomen y quema calorías.", errors: "Caer o girar la cadera." }
       ]},
@@ -172,12 +172,12 @@
         { id: "x2", name: "Peso Muerto Rumano", muscles: "Femoral y glúteos (en rojo)", sets: 4, reps: "10-12", rest: 75, weight: 14, anim: "rdl",
           steps: ["Desliza mancuernas pegadas a las piernas llevando cadera atrás con espalda recta."],
           purpose: "Fortalece cadena posterior y glúteos.", errors: "Redondear la espalda." },
-        { id: "x3", name: "Zancadas + Talones", muscles: "Piernas y pantorrillas (en rojo)", sets: 3, reps: "10 c/u + 15", rest: 60, weight: 10, anim: "squat",
+        { id: "x3", name: "Zancadas + Talones", muscles: "Piernas y glúteos (en rojo)", sets: 3, reps: "10 c/u + 15", rest: 60, weight: 10, anim: "squat",
           steps: ["Paso largo al frente bajando rodilla trasera; cierra con 15 elevaciones de talones."],
           purpose: "Equilibra piernas y trabaja gemelos.", errors: "Paso demasiado corto." }
       ]},
       { id: "jue", name: "Jueves", focus: "Brazos Completos y Hombro 3D", desc: "Ritmo metabólico. Descanso 45s.", exercises: [
-        { id: "j1", name: "Elevaciones Laterales", muscles: "Deltoides lateral (en rojo)", sets: 4, reps: "12-15", rest: 45, weight: 6, anim: "lateral",
+        { id: "j1", name: "Elevaciones Laterales", muscles: "Hombros laterales (en rojo)", sets: 4, reps: "12-15", rest: 45, weight: 6, anim: "lateral",
           steps: ["Eleva mancuernas a los lados hasta la altura del hombro con codo semi-flexionado."],
           purpose: "Da amplitud lateral a los hombros.", errors: "Subir manos más que los codos." },
         { id: "j2", name: "Curl Zottman", muscles: "Bíceps y antebrazos (en rojo)", sets: 3, reps: "10-12", rest: 45, weight: 8, anim: "curl",
@@ -194,7 +194,7 @@
         { id: "v2", name: "Peso Muerto + Remo + Curl", muscles: "Espalda, femoral y bíceps (en rojo)", sets: 3, reps: "8 complejos", rest: 60, weight: 10, anim: "row",
           steps: ["Encadena 1 peso muerto rumano, 1 remo y 1 curl de bíceps."],
           purpose: "Circuito completo para resistencia y gasto calórico.", errors: "Exceso de peso que dañe la técnica." },
-        { id: "v3", name: "Flexiones + Encogimientos", muscles: "Pecho y trapecio (en rojo)", sets: 3, reps: "12 + 15", rest: 45, weight: 12, anim: "press",
+        { id: "v3", name: "Flexiones + Encogimientos", muscles: "Pecho y hombros (en rojo)", sets: 3, reps: "12 + 15", rest: 45, weight: 12, anim: "press",
           steps: ["12 flexiones apoyado en mancuernas y 15 encogimientos de hombros de pie."],
           purpose: "Cierra la semana trabajando empuje y trapecio.", errors: "Girar hombros en círculo." }
       ]}
@@ -267,86 +267,117 @@
       updateStats();
     }
 
-    // --- ANIMACIÓN ESTILO ANIME CON MÚSCULO ACTIVO EN ROJO ---
+    // --- PERSONAJE ANIME ANATÓMICO + MÚSCULO ACTIVO EN ROJO ---
     let animId = null, paused = false, speed = 1, phase = 0, animType = "press", activeMuscleLabel = "";
 
     function drawAnimeDumbbell(ctx, x, y, angle = 0) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-      ctx.fillStyle = "#94a3b8";
-      ctx.fillRect(-18, -3, 36, 6);
-      ctx.fillStyle = "#38bdf8";
-      ctx.strokeStyle = "#0f172a";
+      // Barra metálica
+      ctx.fillStyle = "#cbd5e1";
+      ctx.strokeStyle = "#090d16";
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(-21, -11, 7, 22, 3); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.roundRect(14, -11, 7, 22, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(-20, -3.5, 40, 7, 2); ctx.fill(); ctx.stroke();
+      // Discos celestes con borde oscuro
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.roundRect(-24, -12, 8, 24, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(16, -12, 8, 24, 3); ctx.fill(); ctx.stroke();
       ctx.restore();
     }
 
-    function drawAnimeHead(ctx, x, y, lookDir = 1) {
-      // Cabello trasero estilo anime
+    function drawAnimeHead(ctx, x, y, dir = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      // Mechones traseros anime
       ctx.fillStyle = "#1e293b";
-      ctx.beginPath();
-      ctx.moveTo(x - 16 * lookDir, y - 6);
-      ctx.lineTo(x - 24 * lookDir, y + 10);
-      ctx.lineTo(x - 10 * lookDir, y + 6);
-      ctx.lineTo(x - 14 * lookDir, y + 16);
-      ctx.lineTo(x + 4 * lookDir, y + 12);
-      ctx.closePath();
-      ctx.fill();
-
-      // Rostro anime
-      ctx.fillStyle = "#fcd5b5";
-      ctx.strokeStyle = "#0f172a";
+      ctx.strokeStyle = "#090d16";
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      ctx.ellipse(x, y, 13, 15, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      // Ojo expresivo anime
-      const eyeX = x + 5 * lookDir;
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.ellipse(eyeX, y + 1, 4.2, 5.2, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#0284c7";
-      ctx.beginPath();
-      ctx.arc(eyeX + 1 * lookDir, y + 1.5, 2.7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(eyeX + 1.8 * lookDir, y - 0.2, 1.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Flequillo anime frontal
-      ctx.fillStyle = "#334155";
-      ctx.beginPath();
-      ctx.moveTo(x - 14, y - 4);
-      ctx.lineTo(x - 8, y - 17);
-      ctx.lineTo(x + 2, y - 16);
-      ctx.lineTo(x + 12, y - 12);
-      ctx.lineTo(x + 14, y - 2);
-      ctx.lineTo(x + 7, y - 9);
-      ctx.lineTo(x + 1, y - 3);
-      ctx.lineTo(x - 5, y - 10);
-      ctx.lineTo(x - 12, y - 2);
+      ctx.moveTo(-6 * dir, -14);
+      ctx.lineTo(-22 * dir, -6);
+      ctx.lineTo(-25 * dir, 10);
+      ctx.lineTo(-12 * dir, 7);
+      ctx.lineTo(-16 * dir, 19);
+      ctx.lineTo(2 * dir, 14);
       ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      ctx.fill(); ctx.stroke();
+
+      // Rostro definido anime
+      ctx.fillStyle = "#fbd3b4";
+      ctx.beginPath();
+      ctx.moveTo(-12 * dir, -10);
+      ctx.quadraticCurveTo(0 * dir, -17, 12 * dir, -10);
+      ctx.lineTo(11 * dir, 5);
+      ctx.quadraticCurveTo(1 * dir, 16, -9 * dir, 9);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Ojo anime grande con brillo
+      const ex = 5 * dir;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.ellipse(ex, 0, 4.2, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#0ea5e9";
+      ctx.beginPath(); ctx.arc(ex + 1.2 * dir, 0.5, 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(ex + 1.2 * dir, 0.5, 1.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(ex + 2.2 * dir, -1.2, 1.2, 0, Math.PI * 2); ctx.fill();
+
+      // Ceja y boca suave
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ex - 4 * dir, -6.5); ctx.lineTo(ex + 4.5 * dir, -5.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ex - 2 * dir, 8.5); ctx.lineTo(ex + 2.5 * dir, 8.5); ctx.stroke();
+
+      // Flequillo anime con picos
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#090d16";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-13 * dir, -6);
+      ctx.lineTo(-10 * dir, -18);
+      ctx.lineTo(2 * dir, -19);
+      ctx.lineTo(13 * dir, -13);
+      ctx.lineTo(14 * dir, -2);
+      ctx.lineTo(8 * dir, -10);
+      ctx.lineTo(3 * dir, -3);
+      ctx.lineTo(-2 * dir, -11);
+      ctx.lineTo(-8 * dir, -3);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
     }
 
-    function drawRedHighlight(ctx, x, y, rx, ry, angle, pulse) {
+    function drawMuscleZone(ctx, x, y, rx, ry, angle, pulse) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-      const alpha = 0.62 + 0.28 * pulse;
-      ctx.fillStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
-      ctx.strokeStyle = "#ff8fa3";
-      ctx.lineWidth = 2;
+      const glow = 0.72 + 0.24 * pulse;
+      ctx.fillStyle = `rgba(255, 42, 75, ${glow.toFixed(2)})`;
+      ctx.strokeStyle = "#ffd6de";
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLimbSegment(ctx, x1, y1, x2, y2, r1, r2, fillColor, outlineColor = "#090d16") {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      ctx.save();
+      ctx.fillStyle = fillColor;
+      ctx.strokeStyle = outlineColor;
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+      ctx.lineTo(x2 + nx * r2, y2 + ny * r2);
+      ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx));
+      ctx.lineTo(x1 - nx * r1, y1 - ny * r1);
+      ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx));
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -359,140 +390,136 @@
 
       // Piso de entrenamiento
       ctx.fillStyle = "#111b33";
-      ctx.fillRect(0, 226, W, 44);
+      ctx.fillRect(0, 244, W, 46);
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(24, 226); ctx.lineTo(W - 24, 226); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20, 244); ctx.lineTo(W - 20, 244); ctx.stroke();
 
       if (!paused) phase += 0.042 * speed;
       const t = (Math.sin(phase) + 1) / 2;
       const pulse = (Math.sin(phase * 2) + 1) / 2;
       const contracting = Math.cos(phase) >= 0;
       document.getElementById("phaseTag").textContent =
-        `${contracting ? "Contracción" : "Control"} • Rojo: ${activeMuscleLabel}`;
+        `${contracting ? "Fase: Subida / Contracción" : "Fase: Bajada / Control"} • Rojo: ${activeMuscleLabel}`;
 
-      const cx = W / 2 + 10;
+      const cx = W / 2 + 8;
 
       if (animType === "press") {
-        // Personaje anime acostado en suelo haciendo press de pecho
-        const floorY = 210;
-        // Piernas flexionadas
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 16; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(cx + 35, floorY); ctx.lineTo(cx + 75, floorY - 28); ctx.lineTo(cx + 95, floorY); ctx.stroke();
-        // Torso
-        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(cx - 55, floorY - 22, 95, 24, 11); ctx.fill(); ctx.stroke();
-        // Pectoral marcado en ROJO
-        drawRedHighlight(ctx, cx + 14, floorY - 14, 20, 9, -0.1, pulse);
-        // Cabeza
-        drawAnimeHead(ctx, cx - 74, floorY - 13, 1);
+        const floorY = 224;
+        // Piernas anime flexionadas con volumen
+        drawLimbSegment(ctx, cx + 32, floorY - 6, cx + 74, floorY - 38, 12, 10, "#1e293b");
+        drawLimbSegment(ctx, cx + 74, floorY - 38, cx + 96, floorY - 4, 10, 8, "#334155");
+        // Torso anime acostado
+        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#090d16"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(cx - 56, floorY - 26, 98, 28, 12); ctx.fill(); ctx.stroke();
+        // Pectoral resaltado en ROJO
+        drawMuscleZone(ctx, cx + 14, floorY - 16, 22, 10, -0.08, pulse);
+        // Cabeza anime
+        drawAnimeHead(ctx, cx - 76, floorY - 14, 1);
 
-        // Brazo y tríceps empujando hacia arriba
-        const handY = floorY - 35 - t * 65;
-        const elbowX = cx + 5, elbowY = floorY - 25 - t * 26;
-        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 12; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(cx + 22, floorY - 14); ctx.lineTo(elbowX, elbowY); ctx.lineTo(cx + 24, handY); ctx.stroke();
-        // Tríceps en ROJO en la parte trasera del brazo
-        drawRedHighlight(ctx, (cx + 22 + elbowX) / 2, (floorY - 14 + elbowY) / 2 + 5, 16, 7, 0.4, pulse);
+        // Brazo anime con volumen y tríceps en ROJO
+        const handY = floorY - 38 - t * 72;
+        const elbowX = cx + 4, elbowY = floorY - 26 - t * 28;
+        drawLimbSegment(ctx, cx + 22, floorY - 16, elbowX, elbowY, 9, 8, "#fbd3b4");
+        drawLimbSegment(ctx, elbowX, elbowY, cx + 24, handY, 8, 7, "#fbd3b4");
+        drawMuscleZone(ctx, (cx + 22 + elbowX) / 2, (floorY - 16 + elbowY) / 2 + 6, 17, 7.5, 0.35, pulse);
         drawAnimeDumbbell(ctx, cx + 24, handY, 0);
       } else if (animType === "squat" || animType === "thruster" || animType === "rdl") {
-        const drop = animType === "rdl" ? (1 - t) * 28 : (1 - t) * 44;
-        const hipX = cx - (animType === "rdl" ? 18 : 8) + drop * 0.25;
-        const hipY = 148 + drop * 0.65;
+        const drop = animType === "rdl" ? (1 - t) * 26 : (1 - t) * 44;
+        const hipX = cx - (animType === "rdl" ? 16 : 6) + drop * 0.22;
+        const hipY = 158 + drop * 0.62;
         const lean = animType === "rdl" ? 0.55 + (1 - t) * 0.35 : 0.14 + (1 - t) * 0.2;
-        const shoulderX = hipX + Math.sin(lean) * 56;
-        const shoulderY = hipY - Math.cos(lean) * 56;
+        const shoulderX = hipX + Math.sin(lean) * 58;
+        const shoulderY = hipY - Math.cos(lean) * 58;
         const kneeX = hipX + 26 + drop * 0.2;
-        const kneeY = hipY + (222 - hipY) * 0.52;
+        const kneeY = hipY + (238 - hipY) * 0.52;
 
-        // Pierna (cuádriceps / femoral en ROJO)
-        ctx.strokeStyle = "#1e3a5f"; ctx.lineWidth = 17; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(hipX + 14, 222); ctx.stroke();
+        // Muslo y pantorrilla anatómicos
+        drawLimbSegment(ctx, hipX, hipY, kneeX, kneeY, 14, 11, "#1e3a5f");
+        drawLimbSegment(ctx, kneeX, kneeY, hipX + 14, 238, 11, 8, "#334155");
+
+        // Músculo de pierna/glúteo en ROJO
         if (animType === "squat" || animType === "thruster") {
-          drawRedHighlight(ctx, (hipX + kneeX) / 2 + 4, (hipY + kneeY) / 2, 22, 9, 0.55, pulse);
+          drawMuscleZone(ctx, (hipX + kneeX) / 2 + 5, (hipY + kneeY) / 2, 23, 10, 0.55, pulse);
         } else {
-          drawRedHighlight(ctx, (hipX + kneeX) / 2 - 5, (hipY + kneeY) / 2, 22, 9, 0.55, pulse);
+          drawMuscleZone(ctx, (hipX + kneeX) / 2 - 6, (hipY + kneeY) / 2, 23, 10, 0.55, pulse);
+          drawMuscleZone(ctx, hipX - 8, hipY + 4, 16, 11, -0.2, pulse);
         }
 
-        // Torso
-        ctx.strokeStyle = "#334155"; ctx.lineWidth = 20; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
-
+        // Torso anatómico
+        drawLimbSegment(ctx, hipX, hipY, shoulderX, shoulderY, 15, 17, "#334155");
         // Cabeza anime
-        drawAnimeHead(ctx, shoulderX + 8, shoulderY - 22, 1);
+        drawAnimeHead(ctx, shoulderX + 7, shoulderY - 22, 1);
 
         // Brazo y mancuerna
-        const pressBoost = animType === "thruster" ? t * 48 : 0;
-        const handX = animType === "rdl" ? shoulderX + 16 : shoulderX + 18;
-        const handY = animType === "rdl" ? shoulderY + 52 : shoulderY + 6 - pressBoost;
-        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY + 4); ctx.lineTo(handX, handY); ctx.stroke();
+        const pressBoost = animType === "thruster" ? t * 52 : 0;
+        const handX = shoulderX + 18;
+        const handY = animType === "rdl" ? shoulderY + 54 : shoulderY + 6 - pressBoost;
+        drawLimbSegment(ctx, shoulderX, shoulderY + 4, handX, handY, 9, 7, "#fbd3b4");
         if (animType === "thruster") {
-          drawRedHighlight(ctx, shoulderX + 4, shoulderY + 2, 13, 8, -0.2, pulse);
+          drawMuscleZone(ctx, shoulderX + 4, shoulderY + 2, 14, 9, -0.2, pulse);
         }
         drawAnimeDumbbell(ctx, handX, handY, 0);
       } else if (animType === "row") {
-        // Remo inclinado: espalda y dorsal en ROJO
-        const hipX = cx - 22, hipY = 144;
-        const shoulderX = cx + 26, shoulderY = 104;
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 17; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX - 6, 222); ctx.stroke();
-
-        ctx.strokeStyle = "#334155"; ctx.lineWidth = 21; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
-        // Espalda / dorsal resaltada en ROJO
-        drawRedHighlight(ctx, (hipX + shoulderX) / 2, (hipY + shoulderY) / 2 - 4, 28, 10, -0.68, pulse);
-
+        const hipX = cx - 20, hipY = 154;
+        const shoulderX = cx + 28, shoulderY = 112;
+        drawLimbSegment(ctx, hipX, hipY, hipX - 6, 238, 14, 9, "#1e293b");
+        drawLimbSegment(ctx, hipX, hipY, shoulderX, shoulderY, 15, 17, "#334155");
+        // Espalda / dorsal en ROJO
+        drawMuscleZone(ctx, (hipX + shoulderX) / 2, (hipY + shoulderY) / 2 - 4, 29, 11, -0.68, pulse);
         drawAnimeHead(ctx, shoulderX + 18, shoulderY - 14, 1);
 
-        const pullY = shoulderY + 54 - t * 34;
-        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY + 4); ctx.lineTo(shoulderX + 6, pullY); ctx.stroke();
+        const pullY = shoulderY + 56 - t * 36;
+        drawLimbSegment(ctx, shoulderX, shoulderY + 4, shoulderX + 6, pullY, 9, 7, "#fbd3b4");
         drawAnimeDumbbell(ctx, shoulderX + 6, pullY, 0);
       } else {
-        // De pie: hombros, bíceps, tríceps o antebrazos en ROJO
-        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 17; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(cx, 152); ctx.lineTo(cx - 10, 222); ctx.moveTo(cx, 152); ctx.lineTo(cx + 12, 222); ctx.stroke();
+        // Personaje anime de pie con torso y piernas anatómicos
+        drawLimbSegment(ctx, cx - 6, 162, cx - 12, 238, 13, 9, "#1e293b");
+        drawLimbSegment(ctx, cx + 6, 162, cx + 14, 238, 13, 9, "#334155");
 
-        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(cx - 18, 92, 36, 64, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#090d16"; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 20, 102);
+        ctx.lineTo(cx + 20, 102);
+        ctx.lineTo(cx + 15, 164);
+        ctx.lineTo(cx - 15, 164);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
 
-        drawAnimeHead(ctx, cx, 72, 1);
+        drawAnimeHead(ctx, cx, 78, 1);
 
-        const shoulderX = cx + 14, shoulderY = 98;
+        const shoulderX = cx + 15, shoulderY = 106;
         if (animType === "lateral" || animType === "overhead") {
-          const angle = animType === "lateral" ? t * 1.45 : t * 2.7;
-          const hx = shoulderX + Math.sin(angle) * 54;
-          const hy = shoulderY + Math.cos(angle) * 54;
-          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(hx, hy); ctx.stroke();
-          drawRedHighlight(ctx, shoulderX + 2, shoulderY + 2, 13, 9, -0.2, pulse);
+          const angle = animType === "lateral" ? t * 1.45 : t * 2.75;
+          const hx = shoulderX + Math.sin(angle) * 56;
+          const hy = shoulderY + Math.cos(angle) * 56;
+          drawLimbSegment(ctx, shoulderX, shoulderY, hx, hy, 9.5, 7.5, "#fbd3b4");
+          drawMuscleZone(ctx, shoulderX + 2, shoulderY + 2, 14, 10, -0.2, pulse);
           drawAnimeDumbbell(ctx, hx, hy, 0);
         } else if (animType === "curl") {
-          const elbowX = shoulderX + 2, elbowY = shoulderY + 38;
-          const curlAngle = -0.3 + t * 2.1;
-          const hx = elbowX + Math.cos(curlAngle) * 34;
-          const hy = elbowY - Math.sin(curlAngle) * 34;
-          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(hx, hy); ctx.stroke();
-          drawRedHighlight(ctx, shoulderX + 2, shoulderY + 18, 8, 14, 0.05, pulse);
+          const elbowX = shoulderX + 2, elbowY = shoulderY + 40;
+          const curlAngle = -0.3 + t * 2.15;
+          const hx = elbowX + Math.cos(curlAngle) * 35;
+          const hy = elbowY - Math.sin(curlAngle) * 35;
+          drawLimbSegment(ctx, shoulderX, shoulderY, elbowX, elbowY, 9.5, 8.5, "#fbd3b4");
+          drawLimbSegment(ctx, elbowX, elbowY, hx, hy, 8.5, 7, "#fbd3b4");
+          drawMuscleZone(ctx, shoulderX + 3, shoulderY + 19, 9.5, 15, 0.05, pulse);
           drawAnimeDumbbell(ctx, hx, hy, 0);
         } else if (animType === "triceps") {
-          const elbowX = shoulderX + 6, elbowY = shoulderY + 24;
-          const extAngle = -1.2 + t * 1.4;
-          const hx = elbowX + Math.cos(extAngle) * 34;
-          const hy = elbowY - Math.sin(extAngle) * 34;
-          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(hx, hy); ctx.stroke();
-          drawRedHighlight(ctx, shoulderX - 2, shoulderY + 18, 8, 14, -0.1, pulse);
+          const elbowX = shoulderX + 6, elbowY = shoulderY + 26;
+          const extAngle = -1.2 + t * 1.45;
+          const hx = elbowX + Math.cos(extAngle) * 35;
+          const hy = elbowY - Math.sin(extAngle) * 35;
+          drawLimbSegment(ctx, shoulderX, shoulderY, elbowX, elbowY, 9.5, 8.5, "#fbd3b4");
+          drawLimbSegment(ctx, elbowX, elbowY, hx, hy, 8.5, 7, "#fbd3b4");
+          drawMuscleZone(ctx, shoulderX - 2, shoulderY + 19, 9.5, 15, -0.1, pulse);
           drawAnimeDumbbell(ctx, hx, hy, 0);
         } else {
-          // Antebrazo en rojo
-          const elbowX = shoulderX + 4, elbowY = shoulderY + 38;
-          const wristX = elbowX + 24, wristY = elbowY + 6 - t * 12;
-          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(wristX, wristY); ctx.stroke();
-          drawRedHighlight(ctx, (elbowX + wristX) / 2, (elbowY + wristY) / 2, 15, 7, 0.2, pulse);
+          const elbowX = shoulderX + 4, elbowY = shoulderY + 40;
+          const wristX = elbowX + 25, wristY = elbowY + 6 - t * 13;
+          drawLimbSegment(ctx, shoulderX, shoulderY, elbowX, elbowY, 9.5, 8.5, "#fbd3b4");
+          drawLimbSegment(ctx, elbowX, elbowY, wristX, wristY, 8.5, 7, "#fbd3b4");
+          drawMuscleZone(ctx, (elbowX + wristX) / 2, (elbowY + wristY) / 2, 16, 8, 0.2, pulse);
           drawAnimeDumbbell(ctx, wristX, wristY, 0);
         }
       }
