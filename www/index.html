@@ -4,289 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Mancuernas Full Body - Rutina en Casa</title>
+  <title>Mancuernas Full Body</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1c2742;
-      --border: #2a3958;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --accent: #f43f5e;
-      --success: #10b981;
-      --warning: #f59e0b;
+      --bg: #0b1120; --surface: #131c31; --surface-2: #1c2742; --border: #2a3958;
+      --text: #f8fafc; --muted: #94a3b8; --primary: #38bdf8; --primary-dark: #0284c7;
+      --accent: #f43f5e; --success: #10b981; --warning: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 95px;
-      overflow-x: hidden;
+      background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 95px;
     }
     header {
       background: linear-gradient(180deg, #16223d 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 16px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      border-bottom: 1px solid var(--border); padding: 16px; position: sticky; top: 0; z-index: 30;
     }
-    .header-top {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .header-top { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    h1 { font-size: 1.2rem; font-weight: 800; color: #fff; }
     .subtitle { font-size: 0.78rem; color: var(--muted); }
     .badge {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
     .container { max-width: 820px; margin: 0 auto; padding: 14px 16px; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
-    }
-    .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-    .progress-bar-wrap {
-      background: var(--surface-2);
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-bar-fill {
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-    .days-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; text-align: center; }
+    .stat-val { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .progress-bar-wrap { background: var(--surface-2); height: 7px; border-radius: 999px; overflow: hidden; margin-top: 7px; }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--primary), var(--success)); height: 100%; width: 0%; transition: width 0.25s; }
+    .days-nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
     .days-nav::-webkit-scrollbar { display: none; }
     .day-btn {
-      flex: 0 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      transition: all 0.2s;
-      text-align: left;
+      flex: 0 0 auto; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.85rem; text-align: left;
     }
-    .day-btn.active {
-      background: var(--primary-dark);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .day-btn.active { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
     .day-btn small { display: block; font-size: 0.68rem; font-weight: 500; opacity: 0.85; }
     .day-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
     }
-    .day-banner h2 { font-size: 1.05rem; margin-bottom: 4px; }
-    .day-banner p { font-size: 0.83rem; color: var(--muted); }
-    .exercise-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-    }
+    .exercise-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
     .exercise-card.done { border-color: var(--success); background: rgba(16, 185, 129, 0.06); }
     .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .ex-title { font-size: 1rem; font-weight: 700; color: #fff; }
     .ex-muscles { font-size: 0.76rem; color: var(--primary); font-weight: 600; margin-top: 2px; }
-    .ex-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .ex-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .weight-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px 8px;
-    }
-    .w-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: #fff;
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .ex-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; font-size: 0.78rem; color: var(--muted); }
+    .pill { background: var(--surface-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; }
+    .ex-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .weight-box { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 4px 8px; }
+    .w-btn { background: var(--surface); border: 1px solid var(--border); color: #fff; width: 28px; height: 28px; border-radius: 7px; font-weight: 800; cursor: pointer; }
     .w-val { font-size: 0.85rem; font-weight: 700; min-width: 52px; text-align: center; }
     .sets-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .set-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .set-btn.completed {
-      background: var(--success);
-      border-color: #34d399;
-      color: #042f2e;
-    }
-    .guide-btn {
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .timer-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #11192e;
-      border-top: 1px solid var(--border);
-      padding: 10px 16px;
-      z-index: 40;
-    }
-    .timer-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .set-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+    .set-btn.completed { background: var(--success); border-color: #34d399; color: #042f2e; }
+    .guide-btn { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #11192e; border-top: 1px solid var(--border); padding: 10px 16px; z-index: 40; }
+    .timer-inner { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .timer-display { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--warning); }
     .timer-btns { display: flex; gap: 6px; }
-    .t-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 60;
-    }
+    .t-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; padding: 7px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 60; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; padding: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-weight: 800; cursor: pointer; }
     canvas#demoCanvas {
-      width: 100%;
-      height: 230px;
-      background: #090e1a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      display: block;
+      width: 100%; height: 270px; background: radial-gradient(circle at top, #172546 0%, #090e1a 75%);
+      border: 1px solid var(--border); border-radius: 14px; display: block;
     }
-    .canvas-controls { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 14px; gap: 8px; }
-    .phase-tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
-    .guide-block {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
+    .canvas-controls { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 12px; gap: 8px; flex-wrap: wrap; }
+    .phase-tag { font-size: 0.78rem; font-weight: 700; color: #ff5c77; }
+    .guide-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; font-size: 0.85rem; }
     .guide-block h4 { color: var(--primary); margin-bottom: 5px; font-size: 0.88rem; }
     .guide-block ol { padding-left: 18px; }
-    .guide-block li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -294,39 +87,25 @@
     <div class="header-top">
       <div>
         <h1>Mancuernas Full Body</h1>
-        <div class="subtitle">Recomposición Corporal en Casa • Lun a Vie</div>
+        <div class="subtitle">App Nativa • Rutina en Casa Lun a Vie</div>
       </div>
-      <span class="badge">Listo en Navegador</span>
+      <span class="badge">Anime + Músculo Rojo</span>
     </div>
   </header>
-
   <main class="container">
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-val" id="dayPct">0%</div>
-        <div class="stat-lbl">Progreso Hoy</div>
-        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="dayBar"></div></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="weekPct">0%</div>
-        <div class="stat-lbl">Semana Total</div>
-        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="weekBar"></div></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="kcalVal">0</div>
-        <div class="stat-lbl">Kcal Estimadas</div>
-      </div>
+      <div class="stat-card"><div class="stat-val" id="dayPct">0%</div><div class="stat-lbl">Hoy</div><div class="progress-bar-wrap"><div class="progress-bar-fill" id="dayBar"></div></div></div>
+      <div class="stat-card"><div class="stat-val" id="weekPct">0%</div><div class="stat-lbl">Semana</div><div class="progress-bar-wrap"><div class="progress-bar-fill" id="weekBar"></div></div></div>
+      <div class="stat-card"><div class="stat-val" id="kcalVal">0</div><div class="stat-lbl">Kcal Est.</div></div>
     </div>
-
     <nav class="days-nav" id="daysNav"></nav>
     <section class="day-banner" id="dayBanner"></section>
     <section id="exerciseList"></section>
   </main>
-
   <div class="timer-bar">
     <div class="timer-inner">
       <div>
-        <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">DESCANSO ACTIVO</div>
+        <div style="font-size:0.7rem;color:var(--muted);font-weight:700;">DESCANSO</div>
         <div class="timer-display" id="timerDisplay">01:00</div>
       </div>
       <div class="timer-btns">
@@ -337,431 +116,431 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="guideModal">
     <div class="modal-card">
       <div class="modal-head">
-        <div>
-          <h3 id="modalTitle" style="font-size:1.05rem;">Ejercicio</h3>
-          <div id="modalMuscles" style="font-size:0.78rem;color:var(--primary);font-weight:600;"></div>
-        </div>
+        <div><h3 id="modalTitle" style="font-size:1.05rem;">Ejercicio</h3><div id="modalMuscles" style="font-size:0.78rem;color:#ff6b81;font-weight:700;"></div></div>
         <button class="close-btn" id="closeModalBtn">✕</button>
       </div>
-      <canvas id="demoCanvas" width="520" height="230"></canvas>
+      <canvas id="demoCanvas" width="540" height="270"></canvas>
       <div class="canvas-controls">
-        <span class="phase-tag" id="phaseTag">Fase: Contracción</span>
+        <span class="phase-tag" id="phaseTag">Músculo activo en rojo</span>
         <div style="display:flex;gap:6px;">
           <button class="t-btn" id="animPauseBtn">Pausar</button>
-          <button class="t-btn" id="animSpeedBtn">Velocidad: 1x</button>
+          <button class="t-btn" id="animSpeedBtn">1x</button>
         </div>
       </div>
-      <div class="guide-block">
-        <h4>¿Cómo se hace? (Paso a paso)</h4>
-        <ol id="modalSteps"></ol>
-      </div>
-      <div class="guide-block">
-        <h4>¿Para qué sirve?</h4>
-        <p id="modalPurpose"></p>
-      </div>
-      <div class="guide-block">
-        <h4>Errores comunes a evitar</h4>
-        <p id="modalErrors"></p>
-      </div>
+      <div class="guide-block"><h4>¿Cómo se hace?</h4><ol id="modalSteps"></ol></div>
+      <div class="guide-block"><h4>¿Para qué sirve?</h4><p id="modalPurpose"></p></div>
+      <div class="guide-block"><h4>Errores comunes</h4><p id="modalErrors"></p></div>
     </div>
   </div>
-
   <script>
     const ROUTINE = [
-      {
-        id: "lun", name: "Lunes", focus: "Pecho, Hombro, Tríceps y Antebrazo",
-        desc: "Empuje superior completo + agarre. Descanso 60s entre series.",
-        exercises: [
-          { id: "l1", name: "Press de Pecho en Suelo / Banca", muscles: "Pectoral mayor, deltoides anterior, tríceps", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "press",
-            steps: ["Acuéstate boca arriba con rodillas flexionadas y pies firmes.", "Sostén las mancuernas a la altura del pecho con codos a 45°.", "Empuja hacia arriba hasta extender sin bloquear codos y baja en 2 segundos."],
-            purpose: "Desarrolla volumen y fuerza en todo el pecho mientras activa tríceps y hombros frontales.",
-            errors: "Abrir los codos a 90° respecto al torso o dejar caer las pesas sin control." },
-          { id: "l2", name: "Press Militar de Pie con Mancuernas", muscles: "Deltoides (hombro), trapecio, core", sets: 3, reps: "10-12", rest: 60, weight: 8, anim: "overhead",
-            steps: ["De pie con abdomen contraído, lleva las mancuernas a la altura de los hombros.", "Empuja verticalmente sobre la cabeza hasta juntarlas ligeramente arriba.", "Desciende de forma controlada hasta la barbilla."],
-            purpose: "Ensancha los hombros y fortalece la estabilidad del abdomen.",
-            errors: "Arquear la espalda baja hacia atrás para impulsar el peso." },
-          { id: "l3", name: "Copa de Tríceps a Dos Manos", muscles: "Tríceps braquial (cabeza larga)", sets: 3, reps: "12", rest: 45, weight: 10, anim: "triceps",
-            steps: ["Sostén una mancuerna con ambas manos detrás de la nuca.", "Mantén los codos apuntando al frente y pegados a la cabeza.", "Extiende los antebrazos hacia el techo apretando el tríceps."],
-            purpose: "Aísla la parte posterior del brazo para dar firmeza y tamaño.",
-            errors: "Abrir los codos hacia los lados al subir." },
-          { id: "l4", name: "Curl de Muñeca + Paseo del Granjero", muscles: "Antebrazos (flexores y agarre)", sets: 3, reps: "15 + 30s", rest: 45, weight: 8, anim: "forearm",
-            steps: ["Apoya los antebrazos sobre tus muslos con palmas hacia arriba.", "Flexiona solo las muñecas subiendo y bajando las mancuernas.", "Al terminar, ponte de pie y camina 30 segundos sosteniendo las pesas con fuerza."],
-            purpose: "Fortalece antebrazos y potencia el agarre para levantar más peso en toda la rutina.",
-            errors: "Despegar los antebrazos de las piernas durante el curl de muñeca." }
-        ]
-      },
-      {
-        id: "mar", name: "Martes", focus: "Espalda, Bíceps, Antebrazo y Core",
-        desc: "Tracción completa para postura y brazos definidos. Descanso 60s.",
-        exercises: [
-          { id: "m1", name: "Remo Inclinado con Mancuernas", muscles: "Dorsal ancho, romboides, trapecio", sets: 4, reps: "10-12", rest: 60, weight: 12, anim: "row",
-            steps: ["Inclina el torso a 45° manteniendo la espalda totalmente recta.", "Tira de las mancuernas hacia la cadera juntando los omóplatos.", "Baja lentamente estirando la espalda sin encorvarte."],
-            purpose: "Construye una espalda ancha y fuerte, mejorando la postura.",
-            errors: "Redondear la columna lumbar o tirar con impulsos." },
-          { id: "m2", name: "Curl de Bíceps Alterno", muscles: "Bíceps braquial, braquial anterior", sets: 3, reps: "12 c/u", rest: 45, weight: 8, anim: "curl",
-            steps: ["De pie con codos pegados a las costillas y palmas al frente.", "Sube una mancuerna girando ligeramente la muñeca hacia afuera.", "Controla la bajada completa antes de subir el otro brazo."],
-            purpose: "Aumenta el pico y volumen del bíceps.",
-            errors: "Balancear el torso hacia atrás para subir la mancuerna." },
-          { id: "m3", name: "Curl Martillo + Curl Inverso", muscles: "Braquiorradial y extensores del antebrazo", sets: 3, reps: "12", rest: 45, weight: 8, anim: "curl",
-            steps: ["Realiza 6 repeticiones con agarre neutro (palmas enfrentadas).", "Gira las palmas hacia abajo (prono) y haz 6 repeticiones más.", "Mantén las muñecas firmes y alineadas."],
-            purpose: "Trabaja el grosor del antebrazo y la unión entre brazo y antebrazo.",
-            errors: "Doblar la muñeca hacia abajo al subir." },
-          { id: "m4", name: "Plancha con Remo Renegado", muscles: "Abdomen profundo, oblicuos, espalda", sets: 3, reps: "10 c/u", rest: 45, weight: 8, anim: "plank",
-            steps: ["Colócate en posición de plancha apoyado sobre las mancuernas.", "Separa los pies al ancho de hombros para estabilizar la cadera.", "Rema una mancuerna hacia tu cintura sin girar el tronco y alterna."],
-            purpose: "Quema calorías y fortalece el core mientras estabiliza hombros y espalda.",
-            errors: "Dejar caer la cadera o rotar excesivamente la pelvis." }
-        ]
-      },
-      {
-        id: "mie", name: "Miércoles", focus: "Pierna Completa y Glúteo",
-        desc: "Día de mayor gasto calórico y estímulo hormonal. Descanso 75-90s.",
-        exercises: [
-          { id: "x1", name: "Sentadilla Goblet Profunda", muscles: "Cuádriceps, glúteo mayor, core", sets: 4, reps: "12", rest: 75, weight: 14, anim: "squat",
-            steps: ["Sostén una mancuerna pesada pegada al pecho con ambas manos.", "Baja llevando la cadera atrás y manteniendo el pecho erguido.", "Empuja con toda la planta del pie hasta volver arriba."],
-            purpose: "Ejercicio rey en casa para ganar masa muscular en piernas y acelerar el metabolismo.",
-            errors: "Levantar los talones del suelo o meter las rodillas hacia adentro." },
-          { id: "x2", name: "Peso Muerto Rumano con Mancuernas", muscles: "Isquiotibiales (femoral), glúteos, lumbar", sets: 4, reps: "10-12", rest: 75, weight: 14, anim: "rdl",
-            steps: ["Con rodillas semi-flexionadas, desliza las mancuernas pegadas a los muslos.", "Empuja la cadera hacia atrás hasta sentir estiramiento detrás del muslo.", "Contrae glúteos para regresar a la vertical."],
-            purpose: "Fortalece toda la cadena posterior y esculpe glúteos y femorales.",
-            errors: "Bajar doblando la espalda en lugar de llevar la cadera atrás." },
-          { id: "x3", name: "Zancadas Estáticas + Elevación Talones", muscles: "Cuádriceps, glúteos y pantorrillas", sets: 3, reps: "10 c/u + 15", rest: 60, weight: 10, anim: "squat",
-            steps: ["Da un paso largo al frente y baja la rodilla trasera cerca del suelo.", "Completa las repeticiones de cada pierna.", "Al final, realiza 15 elevaciones de talones de pie para pantorrillas."],
-            purpose: "Corrige asimetrías entre piernas y trabaja gemelos.",
-            errors: "Dar un paso demasiado corto que sobrecargue la rodilla delantera." }
-        ]
-      },
-      {
-        id: "jue", name: "Jueves", focus: "Brazos Completos y Hombro 3D",
-        desc: "Ritmo metabólico con descansos de 45s para congestión y quema de grasa.",
-        exercises: [
-          { id: "j1", name: "Elevaciones Laterales de Hombro", muscles: "Deltoides lateral", sets: 4, reps: "12-15", rest: 45, weight: 6, anim: "lateral",
-            steps: ["De pie, eleva las mancuernas hacia los lados hasta la altura de los hombros.", "Mantén una ligera flexión en los codos.", "Desciende en 2 segundos sin golpear las piernas."],
-            purpose: "Da amplitud visual a la parte superior del cuerpo.",
-            errors: "Subir las manos por encima de los codos o encoger el cuello." },
-          { id: "j2", name: "Curl Zottman (Bíceps + Antebrazo)", muscles: "Bíceps, braquial y antebrazos completos", sets: 3, reps: "10-12", rest: 45, weight: 8, anim: "curl",
-            steps: ["Sube las mancuernas con palmas hacia arriba como un curl normal.", "Arriba, gira las muñecas dejando las palmas mirando hacia abajo.", "Baja lentamente en 3 segundos en esa posición prona."],
-            purpose: "Combina fuerza de bíceps con hipertrofia intensa de antebrazos en un solo movimiento.",
-            errors: "Bajar demasiado rápido en la fase prona." },
-          { id: "j3", name: "Patada de Tríceps Inclinado", muscles: "Tríceps (cabeza lateral y larga)", sets: 3, reps: "12-15", rest: 45, weight: 6, anim: "triceps",
-            steps: ["Inclina el torso y fija los codos pegados a los costados.", "Extiende los antebrazos hacia atrás hasta alinear el brazo.", "Sostén 1 segundo la contracción y vuelve controlado."],
-            purpose: "Define la herradura del tríceps sin cargar las articulaciones.",
-            errors: "Mover el codo hacia abajo en cada repetición." }
-        ]
-      },
-      {
-              id: "vie", name: "Viernes", focus: "Full Body Metabólico",
-        desc: "Circuito multiarticular para maximizar gasto calórico y tono global.",
-        exercises: [
-          { id: "v1", name: "Thruster (Sentadilla + Press)", muscles: "Piernas, glúteos, hombros, tríceps, core", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "thruster",
-            steps: ["Sostén las mancuernas sobre los hombros y realiza una sentadilla profunda.", "Sube con potencia aprovechando el impulso para empujar las pesas al techo.", "Baja las pesas a los hombros y repite de forma fluida."],
-            purpose: "El ejercicio metabólico más completo con mancuernas para quemar grasa y ganar resistencia muscular.",
-            errors: "Separar el movimiento en dos pausas largas en lugar de encadenarlo." },
-          { id: "v2", name: "Peso Muerto + Remo + Curl (Complejo)", muscles: "Espalda, femoral, glúteos, bíceps, antebrazo", sets: 3, reps: "8 complejos", rest: 60, weight: 10, anim: "row",
-            steps: ["Haz 1 peso muerto rumano.", "En la posición inclinada haz 1 remo con mancuernas.", "Ponte de pie y completa 1 curl de bíceps. Eso cuenta como 1 repetición."],
-            purpose: "Mantiene las pulsaciones altas trabajando toda la cadena posterior y brazos.",
-            errors: "Usar demasiado peso y perder la técnica en el remo o el curl." },
-          { id: "v3", name: "Flexiones + Encogimientos de Trapecio", muscles: "Pecho, core, trapecio y agarre", sets: 3, reps: "12 + 15", rest: 45, weight: 12, anim: "press",
-            steps: ["Haz 12 flexiones apoyando manos en las mancuernas.", "Ponte de pie con las mancuernas a los lados y encoge los hombros hacia las orejas 15 veces."],
-            purpose: "Cierra la semana trabajando pecho, estabilidad y parte superior de la espalda.",
-            errors: "Girar los hombros en círculos durante los encogimientos." }
-        ]
-      }
+      { id: "lun", name: "Lunes", focus: "Pecho, Hombro, Tríceps y Antebrazo", desc: "Empuje superior + agarre. Descanso 60s.", exercises: [
+        { id: "l1", name: "Press de Pecho en Suelo", muscles: "Pectoral y tríceps (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "press",
+          steps: ["Boca arriba, rodillas flexionadas y pies firmes.", "Mancuernas al nivel del pecho con codos a 45°.", "Empuja arriba sin bloquear codos y baja controlado."],
+          purpose: "Desarrolla fuerza y masa en pecho y tríceps.", errors: "Abrir codos a 90° o rebotar pesas." },
+        { id: "l2", name: "Press Militar de Pie", muscles: "Hombros (deltoides en rojo)", sets: 3, reps: "10-12", rest: 60, weight: 8, anim: "overhead",
+          steps: ["De pie con abdomen firme y pesas en hombros.", "Empuja verticalmente sobre la cabeza.", "Baja controlado a la barbilla."],
+          purpose: "Da amplitud a hombros y estabilidad al core.", errors: "Arquear la zona lumbar." },
+        { id: "l3", name: "Copa de Tríceps", muscles: "Tríceps braquial (en rojo)", sets: 3, reps: "12", rest: 45, weight: 10, anim: "triceps",
+          steps: ["Sostén una mancuerna tras la nuca con ambas manos.", "Codos apuntando al frente.", "Extiende antebrazos hacia arriba."],
+          purpose: "Trabaja la parte posterior del brazo.", errors: "Separar mucho los codos." },
+        { id: "l4", name: "Curl de Muñeca + Granjero", muscles: "Antebrazos y agarre (en rojo)", sets: 3, reps: "15 + 30s", rest: 45, weight: 8, anim: "forearm",
+          steps: ["Antebrazos apoyados en muslos, palmas arriba.", "Flexiona muñecas y luego camina 30s sosteniendo pesas."],
+          purpose: "Fortalece antebrazos y agarre.", errors: "Despegar antebrazos de las piernas." }
+      ]},
+      { id: "mar", name: "Martes", focus: "Espalda, Bíceps, Antebrazo y Core", desc: "Tracción completa + núcleo. Descanso 60s.", exercises: [
+        { id: "m1", name: "Remo Inclinado", muscles: "Espalda y dorsal (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 12, anim: "row",
+          steps: ["Torso inclinado a 45° con espalda recta.", "Tira de las pesas hacia la cadera.", "Baja lento estirando la espalda."],
+          purpose: "Construye espalda y mejora postura.", errors: "Encorvar la espalda baja." },
+        { id: "m2", name: "Curl de Bíceps Alterno", muscles: "Bíceps braquial (en rojo)", sets: 3, reps: "12 c/u", rest: 45, weight: 8, anim: "curl",
+          steps: ["Codos pegados al torso, palmas al frente.", "Sube alternando y baja controlado."],
+          purpose: "Aumenta volumen y fuerza del bíceps.", errors: "Balancear el cuerpo con impulso." },
+        { id: "m3", name: "Curl Martillo + Inverso", muscles: "Antebrazos y bíceps (en rojo)", sets: 3, reps: "12", rest: 45, weight: 8, anim: "forearm",
+          steps: ["6 reps con palmas enfrentadas y 6 con palmas abajo."],
+          purpose: "Engrosa antebrazos y muñecas.", errors: "Doblar la muñeca sin control." },
+        { id: "m4", name: "Plancha con Remo Renegado", muscles: "Core y espalda (en rojo)", sets: 3, reps: "10 c/u", rest: 45, weight: 8, anim: "row",
+          steps: ["En plancha sobre mancuernas, rema una hacia la cadera sin girar el tronco."],
+          purpose: "Fortalece abdomen y quema calorías.", errors: "Caer o girar la cadera." }
+      ]},
+      { id: "mie", name: "Miércoles", focus: "Pierna Completa y Glúteo", desc: "Mayor gasto calórico. Descanso 75s.", exercises: [
+        { id: "x1", name: "Sentadilla Goblet", muscles: "Cuádriceps y glúteos (en rojo)", sets: 4, reps: "12", rest: 75, weight: 14, anim: "squat",
+          steps: ["Mancuerna pegada al pecho, baja llevando cadera atrás y sube firme."],
+          purpose: "Gana masa en piernas y acelera el gasto energético.", errors: "Levantar talones o meter rodillas." },
+        { id: "x2", name: "Peso Muerto Rumano", muscles: "Femoral y glúteos (en rojo)", sets: 4, reps: "10-12", rest: 75, weight: 14, anim: "rdl",
+          steps: ["Desliza mancuernas pegadas a las piernas llevando cadera atrás con espalda recta."],
+          purpose: "Fortalece cadena posterior y glúteos.", errors: "Redondear la espalda." },
+        { id: "x3", name: "Zancadas + Talones", muscles: "Piernas y pantorrillas (en rojo)", sets: 3, reps: "10 c/u + 15", rest: 60, weight: 10, anim: "squat",
+          steps: ["Paso largo al frente bajando rodilla trasera; cierra con 15 elevaciones de talones."],
+          purpose: "Equilibra piernas y trabaja gemelos.", errors: "Paso demasiado corto." }
+      ]},
+      { id: "jue", name: "Jueves", focus: "Brazos Completos y Hombro 3D", desc: "Ritmo metabólico. Descanso 45s.", exercises: [
+        { id: "j1", name: "Elevaciones Laterales", muscles: "Deltoides lateral (en rojo)", sets: 4, reps: "12-15", rest: 45, weight: 6, anim: "lateral",
+          steps: ["Eleva mancuernas a los lados hasta la altura del hombro con codo semi-flexionado."],
+          purpose: "Da amplitud lateral a los hombros.", errors: "Subir manos más que los codos." },
+        { id: "j2", name: "Curl Zottman", muscles: "Bíceps y antebrazos (en rojo)", sets: 3, reps: "10-12", rest: 45, weight: 8, anim: "curl",
+          steps: ["Sube con palmas arriba, gira palmas abajo arriba y baja lento en 3s."],
+          purpose: "Trabaja bíceps y antebrazos en un movimiento.", errors: "Bajar demasiado rápido." },
+        { id: "j3", name: "Patada de Tríceps", muscles: "Tríceps (en rojo)", sets: 3, reps: "12-15", rest: 45, weight: 6, anim: "triceps",
+          steps: ["Torso inclinado, codo fijo y extiende antebrazo atrás."],
+          purpose: "Define la parte trasera del brazo.", errors: "Mover el codo hacia abajo." }
+      ]},
+      { id: "vie", name: "Viernes", focus: "Full Body Metabólico", desc: "Circuito global para quemar grasa y ganar tono. Descanso 60s.", exercises: [
+        { id: "v1", name: "Thruster (Sentadilla + Press)", muscles: "Piernas y hombros (en rojo)", sets: 4, reps: "10-12", rest: 60, weight: 10, anim: "thruster",
+          steps: ["Sentadilla profunda y al subir empuja las mancuernas sobre la cabeza."],
+          purpose: "Eleva pulsaciones y trabaja piernas + hombros.", errors: "Pausar demasiado entre sentadilla y press." },
+        { id: "v2", name: "Peso Muerto + Remo + Curl", muscles: "Espalda, femoral y bíceps (en rojo)", sets: 3, reps: "8 complejos", rest: 60, weight: 10, anim: "row",
+          steps: ["Encadena 1 peso muerto rumano, 1 remo y 1 curl de bíceps."],
+          purpose: "Circuito completo para resistencia y gasto calórico.", errors: "Exceso de peso que dañe la técnica." },
+        { id: "v3", name: "Flexiones + Encogimientos", muscles: "Pecho y trapecio (en rojo)", sets: 3, reps: "12 + 15", rest: 45, weight: 12, anim: "press",
+          steps: ["12 flexiones apoyado en mancuernas y 15 encogimientos de hombros de pie."],
+          purpose: "Cierra la semana trabajando empuje y trapecio.", errors: "Girar hombros en círculo." }
+      ]}
     ];
 
     let state = { dayIdx: 0, completed: {}, weights: {} };
-    try {
-      const saved = JSON.parse(localStorage.getItem("mancuernas_fb_v1"));
-      if (saved) state = { ...state, ...saved };
-    } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem("mancuernas_apk_v1")); if (s) state = { ...state, ...s }; } catch (e) {}
+    function save() { try { localStorage.setItem("mancuernas_apk_v1", JSON.stringify(state)); } catch (e) {} }
 
-    function saveState() {
-      try { localStorage.setItem("mancuernas_fb_v1", JSON.stringify(state)); } catch (e) {}
-    }
-
-    let timerSeconds = 60, timerRunning = false, timerInterval = null;
-    function formatTime(s) {
-      const m = String(Math.floor(s / 60)).padStart(2, "0");
-      const sec = String(s % 60).padStart(2, "0");
-      return `${m}:${sec}`;
-    }
-    function playBeep() {
+    let timerSec = 60, timerRun = false, timerInt = null;
+    function fmt(s) { return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+    function beep() {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.25);
+        const c = new (window.AudioContext || window.webkitAudioContext)();
+        const o = c.createOscillator(); const g = c.createGain();
+        o.frequency.value = 880; g.gain.value = 0.2; o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + 0.25);
       } catch (e) {}
     }
     function startTimer(sec) {
-      timerSeconds = sec;
-      timerRunning = true;
-      document.getElementById("timerDisplay").textContent = formatTime(timerSeconds);
+      timerSec = sec; timerRun = true;
+      document.getElementById("timerDisplay").textContent = fmt(timerSec);
       document.getElementById("toggleTimerBtn").textContent = "Pausar";
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (!timerRunning) return;
-        timerSeconds--;
-        if (timerSeconds <= 0) {
-          timerSeconds = 0;
-          timerRunning = false;
-          clearInterval(timerInterval);
-          document.getElementById("toggleTimerBtn").textContent = "Iniciar";
-          playBeep();
-        }
-        document.getElementById("timerDisplay").textContent = formatTime(timerSeconds);
+      clearInterval(timerInt);
+      timerInt = setInterval(() => {
+        if (!timerRun) return;
+        timerSec--;
+        if (timerSec <= 0) { timerSec = 0; timerRun = false; clearInterval(timerInt); document.getElementById("toggleTimerBtn").textContent = "Iniciar"; beep(); }
+        document.getElementById("timerDisplay").textContent = fmt(timerSec);
       }, 1000);
     }
 
     function updateStats() {
-      const day = ROUTINE[state.dayIdx];
-      let dTotal = 0, dDone = 0, wTotal = 0, wDone = 0;
-      ROUTINE.forEach((d, idx) => {
-        d.exercises.forEach(ex => {
-          for (let s = 0; s < ex.sets; s++) {
-            wTotal++;
-            if (idx === state.dayIdx) dTotal++;
-            if (state.completed[`${ex.id}_${s}`]) {
-              wDone++;
-              if (idx === state.dayIdx) dDone++;
-            }
-          }
-        });
-      });
-      const dp = dTotal ? Math.round((dDone / dTotal) * 100) : 0;
-      const wp = wTotal ? Math.round((wDone / wTotal) * 100) : 0;
-      document.getElementById("dayPct").textContent = `${dp}%`;
-      document.getElementById("dayBar").style.width = `${dp}%`;
-      document.getElementById("weekPct").textContent = `${wp}%`;
-      document.getElementById("weekBar").style.width = `${wp}%`;
-      document.getElementById("kcalVal").textContent = `${wDone * 14}`;
+      let dT = 0, dD = 0, wT = 0, wD = 0;
+      ROUTINE.forEach((d, idx) => d.exercises.forEach(ex => {
+        for (let s = 0; s < ex.sets; s++) {
+          wT++; if (idx === state.dayIdx) dT++;
+          if (state.completed[`${ex.id}_${s}`]) { wD++; if (idx === state.dayIdx) dD++; }
+        }
+      }));
+      const dp = dT ? Math.round((dD / dT) * 100) : 0;
+      const wp = wT ? Math.round((wD / wT) * 100) : 0;
+      document.getElementById("dayPct").textContent = `${dp}%`; document.getElementById("dayBar").style.width = `${dp}%`;
+      document.getElementById("weekPct").textContent = `${wp}%`; document.getElementById("weekBar").style.width = `${wp}%`;
+      document.getElementById("kcalVal").textContent = `${wD * 14}`;
     }
 
     function render() {
-      const nav = document.getElementById("daysNav");
-      nav.innerHTML = ROUTINE.map((d, idx) => `
-        <button class="day-btn ${idx === state.dayIdx ? "active" : ""}" data-day="${idx}">
-          ${d.name}<small>${d.focus.split(",")[0]}</small>
-        </button>
-      `).join("");
-
+      document.getElementById("daysNav").innerHTML = ROUTINE.map((d, i) =>
+        `<button class="day-btn ${i === state.dayIdx ? "active" : ""}" data-day="${i}">${d.name}<small>${d.focus.split(",")[0]}</small></button>`
+      ).join("");
       const day = ROUTINE[state.dayIdx];
-      document.getElementById("dayBanner").innerHTML = `
-        <h2>${day.name}: ${day.focus}</h2>
-        <p>${day.desc}</p>
-      `;
-
-      const list = document.getElementById("exerciseList");
-      list.innerHTML = day.exercises.map(ex => {
+      document.getElementById("dayBanner").innerHTML = `<h2>${day.name}: ${day.focus}</h2><p>${day.desc}</p>`;
+      document.getElementById("exerciseList").innerHTML = day.exercises.map(ex => {
         const w = state.weights[ex.id] ?? ex.weight;
-        let doneCount = 0;
-        let setsHtml = "";
+        let done = 0, setsHtml = "";
         for (let s = 0; s < ex.sets; s++) {
-          const key = `${ex.id}_${s}`;
-          const isDone = !!state.completed[key];
-          if (isDone) doneCount++;
-          setsHtml += `<button class="set-btn ${isDone ? "completed" : ""}" data-set="${key}" data-rest="${ex.rest}">S${s + 1}</button>`;
+          const k = `${ex.id}_${s}`, ok = !!state.completed[k]; if (ok) done++;
+          setsHtml += `<button class="set-btn ${ok ? "completed" : ""}" data-set="${k}" data-rest="${ex.rest}">S${s+1}</button>`;
         }
-        return `
-          <article class="exercise-card ${doneCount === ex.sets ? "done" : ""}">
-            <div class="ex-header">
-              <div>
-                <div class="ex-title">${ex.name}</div>
-                <div class="ex-muscles">${ex.muscles}</div>
-              </div>
-              <button class="guide-btn" data-guide="${ex.id}">▶ Guía y Video</button>
-            </div>
-            <div class="ex-meta">
-              <span class="pill">${ex.sets} series × ${ex.reps} reps</span>
-              <span class="pill">Descanso: ${ex.rest}s</span>
-            </div>
-            <div class="ex-controls">
-              <div class="weight-box">
-                <button class="w-btn" data-wdelta="-1" data-ex="${ex.id}">−</button>
-                <span class="w-val">${w} kg</span>
-                <button class="w-btn" data-wdelta="1" data-ex="${ex.id}">+</button>
-              </div>
-              <div class="sets-row">${setsHtml}</div>
-            </div>
-          </article>
-        `;
+        return `<article class="exercise-card ${done === ex.sets ? "done" : ""}">
+          <div class="ex-header"><div><div class="ex-title">${ex.name}</div><div class="ex-muscles">${ex.muscles}</div></div>
+          <button class="guide-btn" data-guide="${ex.id}">▶ Anime</button></div>
+          <div class="ex-meta"><span class="pill">${ex.sets} × ${ex.reps}</span><span class="pill">Descanso ${ex.rest}s</span></div>
+          <div class="ex-controls"><div class="weight-box">
+            <button class="w-btn" data-wdelta="-1" data-ex="${ex.id}">−</button><span class="w-val">${w} kg</span>
+            <button class="w-btn" data-wdelta="1" data-ex="${ex.id}">+</button></div><div class="sets-row">${setsHtml}</div></div>
+        </article>`;
       }).join("");
       updateStats();
     }
 
-    let animId = null, animPaused = false, animSpeed = 1, animPhase = 0, currentAnimType = "press";
-    function drawExerciseFrame() {
-      const canvas = document.getElementById("demoCanvas");
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
+    // --- ANIMACIÓN ESTILO ANIME CON MÚSCULO ACTIVO EN ROJO ---
+    let animId = null, paused = false, speed = 1, phase = 0, animType = "press", activeMuscleLabel = "";
 
-      ctx.strokeStyle = "#16213a";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 26) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-      ctx.strokeStyle = "#334155";
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(40, 195); ctx.lineTo(480, 195); ctx.stroke();
-
-      if (!animPaused) animPhase += 0.045 * animSpeed;
-      const t = (Math.sin(animPhase) + 1) / 2;
-      const goingUp = Math.cos(animPhase) >= 0;
-      document.getElementById("phaseTag").textContent = goingUp ? "Fase: Contracción (Subida)" : "Fase: Control Excéntrico (Bajada)";
-
-      const cx = W / 2;
-      ctx.lineCap = "round";
-
-      function drawDumbbell(x, y) {
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(x - 18, y - 5, 36, 10);
-        ctx.fillStyle = "#f43f5e";
-        ctx.fillRect(x - 22, y - 12, 7, 24);
-        ctx.fillRect(x + 15, y - 12, 7, 24);
-      }
-
-      if (currentAnimType === "press") {
-        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(150, 165); ctx.lineTo(370, 165); ctx.stroke();
-        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(180, 155); ctx.lineTo(320, 155); ctx.stroke();
-        ctx.beginPath(); ctx.arc(162, 148, 13, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(320, 155); ctx.lineTo(355, 190); ctx.stroke();
-        ctx.fillStyle = "rgba(244,63,94,0.35)";
-        ctx.beginPath(); ctx.arc(225, 152, 18, 0, Math.PI * 2); ctx.fill();
-        const handY = 135 - t * 65;
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(215, 155); ctx.lineTo(205, (155 + handY) / 2 + 12); ctx.lineTo(215, handY); ctx.stroke();
-        drawDumbbell(215, handY);
-      } else if (currentAnimType === "squat" || currentAnimType === "thruster") {
-        const drop = (1 - t) * 42;
-        const hipY = 120 + drop, shoulderY = 68 + drop;
-        ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx + 24, 158 + drop * 0.3); ctx.lineTo(cx, 192); ctx.stroke();
-        ctx.strokeStyle = "#e2e8f0";
-        ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx - 5, shoulderY); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx - 5, shoulderY - 18, 13, 0, Math.PI * 2); ctx.stroke();
-        const pressUp = currentAnimType === "thruster" ? Math.max(0, (t - 0.5) * 2) * 55 : 0;
-        const handY = shoulderY + 6 - pressUp;
-        ctx.strokeStyle = "#38bdf8";
-        ctx.beginPath(); ctx.moveTo(cx - 5, shoulderY + 5); ctx.lineTo(cx + 16, handY); ctx.stroke();
-        drawDumbbell(cx + 18, handY);
-      } else if (currentAnimType === "row" || currentAnimType === "rdl") {
-        const bend = currentAnimType === "rdl" ? (1 - t) * 35 : 28;
-        const shoulderX = cx + 28, shoulderY = 85 + bend;
-        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(cx - 18, 192); ctx.lineTo(cx - 12, 125); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
-        ctx.beginPath(); ctx.arc(shoulderX + 15, shoulderY - 10, 13, 0, Math.PI * 2); ctx.stroke();
-        const pullY = currentAnimType === "row" ? shoulderY + 55 - t * 38 : shoulderY + 58;
-        ctx.strokeStyle = "#f43f5e";
-        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY + 4); ctx.lineTo(shoulderX - 6, pullY); ctx.stroke();
-        drawDumbbell(shoulderX - 6, pullY);
-      } else {
-        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.moveTo(cx, 192); ctx.lineTo(cx, 120); ctx.lineTo(cx, 66); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx, 48, 13, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = "#f43f5e";
-        if (currentAnimType === "overhead") {
-          const handY = 74 - t * 52;
-          ctx.beginPath(); ctx.moveTo(cx, 72); ctx.lineTo(cx + 18, handY); ctx.stroke();
-          drawDumbbell(cx + 18, handY);
-        } else if (currentAnimType === "lateral") {
-          const angle = t * 1.45;
-          const hx = cx + Math.sin(angle) * 56, hy = 72 + Math.cos(angle) * 56;
-          ctx.beginPath(); ctx.moveTo(cx, 72); ctx.lineTo(hx, hy); ctx.stroke();
-          drawDumbbell(hx, hy);
-        } else {
-          const elbowX = cx + 4, elbowY = 104;
-          const handX = elbowX + Math.cos(t * 2.1 - 1.2) * 34;
-          const handY = elbowY - Math.sin(t * 2.1 - 1.2) * 34;
-          ctx.beginPath(); ctx.moveTo(cx, 72); ctx.lineTo(elbowX, elbowY); ctx.lineTo(handX, handY); ctx.stroke();
-          drawDumbbell(handX, handY);
-        }
-      }
-      animId = requestAnimationFrame(drawExerciseFrame);
+    function drawAnimeDumbbell(ctx, x, y, angle = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(-18, -3, 36, 6);
+      ctx.fillStyle = "#38bdf8";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-21, -11, 7, 22, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(14, -11, 7, 22, 3); ctx.fill(); ctx.stroke();
+      ctx.restore();
     }
 
-    function openGuide(exId) {
-      let found = null;
-      ROUTINE.forEach(d => d.exercises.forEach(e => { if (e.id === exId) found = e; }));
-      if (!found) return;
-      document.getElementById("modalTitle").textContent = found.name;
-      document.getElementById("modalMuscles").textContent = found.muscles;
-      document.getElementById("modalSteps").innerHTML = found.steps.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("modalPurpose").textContent = found.purpose;
-      document.getElementById("modalErrors").textContent = found.errors;
-      currentAnimType = found.anim;
-      animPhase = 0;
-      animPaused = false;
+    function drawAnimeHead(ctx, x, y, lookDir = 1) {
+      // Cabello trasero estilo anime
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.moveTo(x - 16 * lookDir, y - 6);
+      ctx.lineTo(x - 24 * lookDir, y + 10);
+      ctx.lineTo(x - 10 * lookDir, y + 6);
+      ctx.lineTo(x - 14 * lookDir, y + 16);
+      ctx.lineTo(x + 4 * lookDir, y + 12);
+      ctx.closePath();
+      ctx.fill();
+
+      // Rostro anime
+      ctx.fillStyle = "#fcd5b5";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(x, y, 13, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Ojo expresivo anime
+      const eyeX = x + 5 * lookDir;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(eyeX, y + 1, 4.2, 5.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0284c7";
+      ctx.beginPath();
+      ctx.arc(eyeX + 1 * lookDir, y + 1.5, 2.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(eyeX + 1.8 * lookDir, y - 0.2, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flequillo anime frontal
+      ctx.fillStyle = "#334155";
+      ctx.beginPath();
+      ctx.moveTo(x - 14, y - 4);
+      ctx.lineTo(x - 8, y - 17);
+      ctx.lineTo(x + 2, y - 16);
+      ctx.lineTo(x + 12, y - 12);
+      ctx.lineTo(x + 14, y - 2);
+      ctx.lineTo(x + 7, y - 9);
+      ctx.lineTo(x + 1, y - 3);
+      ctx.lineTo(x - 5, y - 10);
+      ctx.lineTo(x - 12, y - 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawRedHighlight(ctx, x, y, rx, ry, angle, pulse) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      const alpha = 0.62 + 0.28 * pulse;
+      ctx.fillStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
+      ctx.strokeStyle = "#ff8fa3";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFrame() {
+      const c = document.getElementById("demoCanvas"), ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Piso de entrenamiento
+      ctx.fillStyle = "#111b33";
+      ctx.fillRect(0, 226, W, 44);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(24, 226); ctx.lineTo(W - 24, 226); ctx.stroke();
+
+      if (!paused) phase += 0.042 * speed;
+      const t = (Math.sin(phase) + 1) / 2;
+      const pulse = (Math.sin(phase * 2) + 1) / 2;
+      const contracting = Math.cos(phase) >= 0;
+      document.getElementById("phaseTag").textContent =
+        `${contracting ? "Contracción" : "Control"} • Rojo: ${activeMuscleLabel}`;
+
+      const cx = W / 2 + 10;
+
+      if (animType === "press") {
+        // Personaje anime acostado en suelo haciendo press de pecho
+        const floorY = 210;
+        // Piernas flexionadas
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 16; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx + 35, floorY); ctx.lineTo(cx + 75, floorY - 28); ctx.lineTo(cx + 95, floorY); ctx.stroke();
+        // Torso
+        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(cx - 55, floorY - 22, 95, 24, 11); ctx.fill(); ctx.stroke();
+        // Pectoral marcado en ROJO
+        drawRedHighlight(ctx, cx + 14, floorY - 14, 20, 9, -0.1, pulse);
+        // Cabeza
+        drawAnimeHead(ctx, cx - 74, floorY - 13, 1);
+
+        // Brazo y tríceps empujando hacia arriba
+        const handY = floorY - 35 - t * 65;
+        const elbowX = cx + 5, elbowY = floorY - 25 - t * 26;
+        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 12; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx + 22, floorY - 14); ctx.lineTo(elbowX, elbowY); ctx.lineTo(cx + 24, handY); ctx.stroke();
+        // Tríceps en ROJO en la parte trasera del brazo
+        drawRedHighlight(ctx, (cx + 22 + elbowX) / 2, (floorY - 14 + elbowY) / 2 + 5, 16, 7, 0.4, pulse);
+        drawAnimeDumbbell(ctx, cx + 24, handY, 0);
+      } else if (animType === "squat" || animType === "thruster" || animType === "rdl") {
+        const drop = animType === "rdl" ? (1 - t) * 28 : (1 - t) * 44;
+        const hipX = cx - (animType === "rdl" ? 18 : 8) + drop * 0.25;
+        const hipY = 148 + drop * 0.65;
+        const lean = animType === "rdl" ? 0.55 + (1 - t) * 0.35 : 0.14 + (1 - t) * 0.2;
+        const shoulderX = hipX + Math.sin(lean) * 56;
+        const shoulderY = hipY - Math.cos(lean) * 56;
+        const kneeX = hipX + 26 + drop * 0.2;
+        const kneeY = hipY + (222 - hipY) * 0.52;
+
+        // Pierna (cuádriceps / femoral en ROJO)
+        ctx.strokeStyle = "#1e3a5f"; ctx.lineWidth = 17; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(hipX + 14, 222); ctx.stroke();
+        if (animType === "squat" || animType === "thruster") {
+          drawRedHighlight(ctx, (hipX + kneeX) / 2 + 4, (hipY + kneeY) / 2, 22, 9, 0.55, pulse);
+        } else {
+          drawRedHighlight(ctx, (hipX + kneeX) / 2 - 5, (hipY + kneeY) / 2, 22, 9, 0.55, pulse);
+        }
+
+        // Torso
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 20; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
+
+        // Cabeza anime
+        drawAnimeHead(ctx, shoulderX + 8, shoulderY - 22, 1);
+
+        // Brazo y mancuerna
+        const pressBoost = animType === "thruster" ? t * 48 : 0;
+        const handX = animType === "rdl" ? shoulderX + 16 : shoulderX + 18;
+        const handY = animType === "rdl" ? shoulderY + 52 : shoulderY + 6 - pressBoost;
+        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY + 4); ctx.lineTo(handX, handY); ctx.stroke();
+        if (animType === "thruster") {
+          drawRedHighlight(ctx, shoulderX + 4, shoulderY + 2, 13, 8, -0.2, pulse);
+        }
+        drawAnimeDumbbell(ctx, handX, handY, 0);
+      } else if (animType === "row") {
+        // Remo inclinado: espalda y dorsal en ROJO
+        const hipX = cx - 22, hipY = 144;
+        const shoulderX = cx + 26, shoulderY = 104;
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 17; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(hipX - 6, 222); ctx.stroke();
+
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 21; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shoulderX, shoulderY); ctx.stroke();
+        // Espalda / dorsal resaltada en ROJO
+        drawRedHighlight(ctx, (hipX + shoulderX) / 2, (hipY + shoulderY) / 2 - 4, 28, 10, -0.68, pulse);
+
+        drawAnimeHead(ctx, shoulderX + 18, shoulderY - 14, 1);
+
+        const pullY = shoulderY + 54 - t * 34;
+        ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY + 4); ctx.lineTo(shoulderX + 6, pullY); ctx.stroke();
+        drawAnimeDumbbell(ctx, shoulderX + 6, pullY, 0);
+      } else {
+        // De pie: hombros, bíceps, tríceps o antebrazos en ROJO
+        ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 17; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx, 152); ctx.lineTo(cx - 10, 222); ctx.moveTo(cx, 152); ctx.lineTo(cx + 12, 222); ctx.stroke();
+
+        ctx.fillStyle = "#334155"; ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(cx - 18, 92, 36, 64, 12); ctx.fill(); ctx.stroke();
+
+        drawAnimeHead(ctx, cx, 72, 1);
+
+        const shoulderX = cx + 14, shoulderY = 98;
+        if (animType === "lateral" || animType === "overhead") {
+          const angle = animType === "lateral" ? t * 1.45 : t * 2.7;
+          const hx = shoulderX + Math.sin(angle) * 54;
+          const hy = shoulderY + Math.cos(angle) * 54;
+          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(hx, hy); ctx.stroke();
+          drawRedHighlight(ctx, shoulderX + 2, shoulderY + 2, 13, 9, -0.2, pulse);
+          drawAnimeDumbbell(ctx, hx, hy, 0);
+        } else if (animType === "curl") {
+          const elbowX = shoulderX + 2, elbowY = shoulderY + 38;
+          const curlAngle = -0.3 + t * 2.1;
+          const hx = elbowX + Math.cos(curlAngle) * 34;
+          const hy = elbowY - Math.sin(curlAngle) * 34;
+          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(hx, hy); ctx.stroke();
+          drawRedHighlight(ctx, shoulderX + 2, shoulderY + 18, 8, 14, 0.05, pulse);
+          drawAnimeDumbbell(ctx, hx, hy, 0);
+        } else if (animType === "triceps") {
+          const elbowX = shoulderX + 6, elbowY = shoulderY + 24;
+          const extAngle = -1.2 + t * 1.4;
+          const hx = elbowX + Math.cos(extAngle) * 34;
+          const hy = elbowY - Math.sin(extAngle) * 34;
+          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(hx, hy); ctx.stroke();
+          drawRedHighlight(ctx, shoulderX - 2, shoulderY + 18, 8, 14, -0.1, pulse);
+          drawAnimeDumbbell(ctx, hx, hy, 0);
+        } else {
+          // Antebrazo en rojo
+          const elbowX = shoulderX + 4, elbowY = shoulderY + 38;
+          const wristX = elbowX + 24, wristY = elbowY + 6 - t * 12;
+          ctx.strokeStyle = "#fcd5b5"; ctx.lineWidth = 11; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(shoulderX, shoulderY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(wristX, wristY); ctx.stroke();
+          drawRedHighlight(ctx, (elbowX + wristX) / 2, (elbowY + wristY) / 2, 15, 7, 0.2, pulse);
+          drawAnimeDumbbell(ctx, wristX, wristY, 0);
+        }
+      }
+
+      animId = requestAnimationFrame(drawFrame);
+    }
+
+    function openGuide(id) {
+      let ex = null; ROUTINE.forEach(d => d.exercises.forEach(e => { if (e.id === id) ex = e; }));
+      if (!ex) return;
+      document.getElementById("modalTitle").textContent = ex.name;
+      document.getElementById("modalMuscles").textContent = ex.muscles;
+      document.getElementById("modalSteps").innerHTML = ex.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("modalPurpose").textContent = ex.purpose;
+      document.getElementById("modalErrors").textContent = ex.errors;
+      animType = ex.anim;
+      activeMuscleLabel = ex.muscles.replace(" (en rojo)", "");
+      paused = false;
       document.getElementById("animPauseBtn").textContent = "Pausar";
       document.getElementById("guideModal").classList.add("open");
       cancelAnimationFrame(animId);
-      drawExerciseFrame();
+      drawFrame();
     }
 
-    document.addEventListener("click", (e) => {
-      const dayBtn = e.target.closest("[data-day]");
-      if (dayBtn) {
-        state.dayIdx = Number(dayBtn.dataset.day);
-        saveState(); render(); return;
+    document.addEventListener("click", e => {
+      const dBtn = e.target.closest("[data-day]"); if (dBtn) { state.dayIdx = +dBtn.dataset.day; save(); render(); return; }
+      const sBtn = e.target.closest("[data-set]"); if (sBtn) {
+        const k = sBtn.dataset.set; state.completed[k] = !state.completed[k];
+        if (state.completed[k]) startTimer(+sBtn.dataset.rest || 60); save(); render(); return;
       }
-      const setBtn = e.target.closest("[data-set]");
-      if (setBtn) {
-        const k = setBtn.dataset.set;
-        state.completed[k] = !state.completed[k];
-        if (state.completed[k]) startTimer(Number(setBtn.dataset.rest) || 60);
-        saveState(); render(); return;
-      }
-      const wBtn = e.target.closest("[data-wdelta]");
-      if (wBtn) {
-        const id = wBtn.dataset.ex;
-        const delta = Number(wBtn.dataset.wdelta);
-        let base = 8;
+      const wBtn = e.target.closest("[data-wdelta]"); if (wBtn) {
+        const id = wBtn.dataset.ex; let base = 8;
         ROUTINE.forEach(d => d.exercises.forEach(ex => { if (ex.id === id) base = ex.weight; }));
-        const cur = state.weights[id] ?? base;
-        state.weights[id] = Math.max(1, cur + delta);
-        saveState(); render(); return;
+        state.weights[id] = Math.max(1, (state.weights[id] ?? base) + +wBtn.dataset.wdelta);
+        save(); render(); return;
       }
-      const guideBtn = e.target.closest("[data-guide]");
-      if (guideBtn) { openGuide(guideBtn.dataset.guide); return; }
-      const timerPreset = e.target.closest("[data-timer]");
-      if (timerPreset) { startTimer(Number(timerPreset.dataset.timer)); return; }
+      const gBtn = e.target.closest("[data-guide]"); if (gBtn) { openGuide(gBtn.dataset.guide); return; }
+      const tBtn = e.target.closest("[data-timer]"); if (tBtn) { startTimer(+tBtn.dataset.timer); return; }
     });
 
     document.getElementById("toggleTimerBtn").addEventListener("click", () => {
-      if (!timerRunning && timerSeconds === 0) timerSeconds = 60;
-      timerRunning = !timerRunning;
-      document.getElementById("toggleTimerBtn").textContent = timerRunning ? "Pausar" : "Iniciar";
-      if (timerRunning && !timerInterval) startTimer(timerSeconds);
+      if (!timerRun && timerSec === 0) timerSec = 60;
+      timerRun = !timerRun; document.getElementById("toggleTimerBtn").textContent = timerRun ? "Pausar" : "Iniciar";
+      if (timerRun && !timerInt) startTimer(timerSec);
     });
-
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("guideModal").classList.remove("open");
-      cancelAnimationFrame(animId);
-    });
-    document.getElementById("guideModal").addEventListener("click", (e) => {
-      if (e.target.id === "guideModal") {
-        document.getElementById("guideModal").classList.remove("open");
-        cancelAnimationFrame(animId);
-      }
-    });
-    document.getElementById("animPauseBtn").addEventListener("click", (e) => {
-      animPaused = !animPaused;
-      e.target.textContent = animPaused ? "Reanudar" : "Pausar";
-    });
-    document.getElementById("animSpeedBtn").addEventListener("click", (e) => {
-      animSpeed = animSpeed === 1 ? 0.5 : 1;
-      e.target.textContent = `Velocidad: ${animSpeed}x`;
-    });
-
+    document.getElementById("closeModalBtn").addEventListener("click", () => { document.getElementById("guideModal").classList.remove("open"); cancelAnimationFrame(animId); });
+    document.getElementById("animPauseBtn").addEventListener("click", e => { paused = !paused; e.target.textContent = paused ? "Reanudar" : "Pausar"; });
+    document.getElementById("animSpeedBtn").addEventListener("click", e => { speed = speed === 1 ? 0.5 : 1; e.target.textContent = `${speed}x`; });
     render();
   </script>
 </body>
